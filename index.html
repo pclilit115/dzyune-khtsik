@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ձյունե խցիկ</title>
+<meta name="claude:search" content="Տոնական առցանց ֆոտոխցիկ՝ Ամանորի և Սուրբ Ծնունդի համար։ Ընտրում ես 4 կամ 8 կադր, նկարվում ես հետհաշվարկով, ավելացնում էֆեկտներ, տեքստ ու 3D սթիքերներ և ներբեռնում լուսանկարների ժապավենը։ Մուգ կարմիր, պլաստիլինե 3D ոճով, ձյունով և սահուն անիմացիաներով։ Photo booth, ֆոտոբուդկա։">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Armenian:wght@400;500;700&family=Noto+Sans+Armenian:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#4a0b15;--deep:#2e0610;--red:#9a1f2b;--cream:#f7efe0;--gold:#e7b453;--green:#2f6b50;--ink:#f7efe0;--mute:rgba(247,239,224,.74);--serif:'Noto Serif Armenian',Georgia,serif;--sans:'Google Sans','Noto Sans Armenian',system-ui,sans-serif;--ease:cubic-bezier(.22,.8,.24,1)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;background:radial-gradient(ellipse 70% 60% at 62% 45%,#a32532 0%,#83192a 26%,#651222 50%,#4a0b15 74%,#330711 100%) fixed,#4a0b15}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 30px;border-radius:999px;border:0;background:var(--cream);color:#8e1a25;font-weight:600;font-size:16px;box-shadow:inset 0 -4px 0 #dccbb2,0 16px 34px rgba(20,0,4,.35);transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.btn:hover{transform:translateY(-2px);box-shadow:inset 0 -4px 0 #dccbb2,0 22px 40px rgba(20,0,4,.42)}
+.btn:active{transform:translateY(1px)}
+.ghost{background:rgba(247,239,224,.08);color:var(--cream);box-shadow:inset 0 0 0 1px rgba(247,239,224,.28)}
+.ghost:hover{box-shadow:inset 0 0 0 1px rgba(247,239,224,.5)}
+.screen{position:fixed;inset:0;overflow-y:auto;opacity:0;visibility:hidden;transform:scale(1.03);filter:blur(10px);transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease),visibility 0s .9s}
+.screen.on{opacity:1;visibility:visible;transform:none;filter:none;transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease),visibility 0s}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,64px)}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.snow i{position:absolute;top:-12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#eadbc6);animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(30px,110vh,0)}}
+.toast{position:fixed;left:50%;bottom:24px;z-index:60;transform:translate(-50%,30px);opacity:0;background:rgba(30,4,10,.92);border:1px solid rgba(247,239,224,.18);padding:12px 20px;border-radius:16px;max-width:90vw;transition:all .5s var(--ease)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="snow" id="snow" aria-hidden="true"></div>
+
+<!-- ներածություն -->
+<style>
+#intro{display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 50% 50%,#7a1724,#3a0811 70%)}
+#intro .orb{width:min(46vw,240px);aspect-ratio:1;position:relative;animation:pop 1.4s var(--ease) both}
+#intro .orb img{width:100%;animation:spin 3.2s var(--ease) infinite}
+#intro h1{font-size:clamp(34px,6vw,56px);margin-top:18px;opacity:0;animation:up 1s .5s var(--ease) forwards}
+#intro p{color:var(--mute);margin:10px 0 0;opacity:0;animation:up 1s .8s var(--ease) forwards}
+.loadbar{width:160px;height:3px;margin:28px auto 0;border-radius:3px;background:rgba(247,239,224,.15);overflow:hidden}
+.loadbar b{display:block;height:100%;width:0;background:var(--gold);border-radius:3px;animation:load 2.4s .3s var(--ease) forwards}
+@keyframes pop{from{transform:scale(.4) translateY(40px);opacity:0}}
+@keyframes spin{0%{transform:rotate(0) scale(1)}50%{transform:rotate(180deg) scale(1.08)}100%{transform:rotate(360deg) scale(1)}}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes load{to{width:100%}}
+</style>
+<section class="screen on" id="intro" aria-label="Ներածություն">
+<div>
+<div class="orb"><img src="img/star.webp" alt=""></div>
+<h1>Ձյունե խցիկ</h1>
+<p>Տոնական ֆոտոխցիկը պատրաստվում է…</p>
+<div class="loadbar"><b></b></div>
+</div>
+</section>
+
+<!-- գլխավոր -->
+<style>
+#home header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-block:28px}
+.logo{font-family:var(--serif);font-weight:700;font-size:22px;text-decoration:none;color:var(--cream)}
+#home nav{display:flex;gap:30px;flex-wrap:wrap}
+#home nav a{color:var(--mute);text-decoration:none;font-size:15px;transition:color .3s}
+#home nav a:hover{color:var(--cream)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:clamp(20px,4vw,60px);min-height:calc(100vh - 110px);padding-bottom:40px}
+.kick{font-size:13px;color:var(--gold);letter-spacing:.08em}
+.title{display:flex;flex-direction:column;gap:2px;margin:18px 0 26px}
+.title .a{font-size:clamp(30px,3.6vw,44px);font-weight:400;color:rgba(247,239,224,.9)}
+.title .b{font-size:clamp(68px,8.6vw,124px);font-weight:700;color:var(--cream);text-shadow:0 2px 0 #e6d5bd,0 4px 0 #cbb398,0 6px 0 #a88b70,0 18px 30px rgba(30,0,6,.5)}
+.title .c{font-size:clamp(28px,3.4vw,40px);font-weight:400;color:var(--gold)}
+.lead{color:var(--mute);max-width:430px;margin:0 0 30px;font-size:17px}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:20px}
+.cta span{color:var(--mute);font-size:14px}
+.scene{position:relative;width:100%;max-width:680px;justify-self:center;aspect-ratio:1000/1100}
+.scene .glow{position:absolute;inset:14% -12% -6%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,180,130,.3),rgba(255,180,130,.08) 55%,transparent)}
+.scene .shd{position:absolute;left:12%;width:76%;bottom:1%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(28,0,8,.6),transparent);filter:blur(6px);animation:shd 6s ease-in-out infinite}
+.scene .isl{position:absolute;left:4%;bottom:4%;width:92%;animation:bob 6s ease-in-out infinite}
+.scene .cl{position:absolute;animation:drift 11s ease-in-out infinite}
+.scene .st{position:absolute;right:6%;top:3%;width:12%;animation:twirl 7s ease-in-out infinite}
+.scene .dot{position:absolute;aspect-ratio:1;border-radius:50%;box-shadow:0 6px 10px rgba(40,0,8,.25);animation:dot 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px)}}
+@keyframes shd{50%{transform:scale(.92);opacity:.72}}
+@keyframes drift{50%{transform:translateX(18px)}}
+@keyframes twirl{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-10px) rotate(12deg)}}
+@keyframes dot{50%{transform:translateY(-9px)}}
+.how{padding:40px 0 90px}
+.how h2{font-size:clamp(30px,4vw,44px);text-align:center;margin-bottom:46px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.step{border-radius:32px;padding:30px 26px;background:linear-gradient(180deg,rgba(247,239,224,.09),rgba(247,239,224,.03));box-shadow:inset 0 0 0 1px rgba(247,239,224,.1);text-align:center}
+.step img{height:96px;margin:0 auto 14px;display:block;filter:drop-shadow(0 12px 14px rgba(20,0,4,.35))}
+.step h3{font-size:22px;margin-bottom:8px}
+.step p{margin:0;color:var(--mute)}
+footer{padding:30px 0 40px;color:var(--mute);font-size:14px;text-align:center}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);text-align:center;min-height:0}.lead{margin-inline:auto}.cta{justify-content:center}.title{align-items:center}.steps{grid-template-columns:minmax(0,1fr)}#home nav{display:none}}
+</style>
+<section class="screen" id="home" aria-label="Գլխավոր էջ">
+<div class="wrap">
+<header><a class="logo" href="#" data-go="home">Ձյունե խցիկ</a>
+<nav><a href="#how" data-scroll="how">Ինչպես է աշխատում</a><a href="#" data-go="format">Նկարվել</a></nav></header>
+<div class="hero">
+<div>
+<div class="kick">Ամանոր 2027</div>
+<h1 class="title"><span class="a">Ձմեռային</span><span class="b">ՀՈՒՇԵՐ</span><span class="c">մեկ ժպիտով</span></h1>
+<p class="lead">Մտի՛ր խցիկ, ընտրի՛ր կադրերի քանակը և ժպտա՛։ Մնացածը մենք կանենք։</p>
+<div class="cta"><button class="btn" data-go="format">Սկսել նկարվել <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button><span>4 կամ 8 կադր · 5 վայրկյան՝ ամեն կադրին</span></div>
+</div>
+<div class="scene" aria-hidden="true">
+<div class="glow"></div>
+<img class="cl" src="img/cloud.webp" alt="" style="left:10%;top:3%;width:36%">
+<img class="cl" src="img/cloud.webp" alt="" style="left:56%;top:15%;width:22%;animation-duration:13s;animation-direction:reverse">
+<img class="st" src="img/star.webp" alt="">
+<div id="dots"></div>
+<div class="shd"></div>
+<img class="isl" src="img/hero.webp" alt="">
+</div>
+</div>
+<section class="how" id="how">
+<h2>Երեք քայլ մինչև հուշը</h2>
+<div class="steps">
+<div class="step"><img src="img/st/gift.webp" alt=""><h3>Ընտրի՛ր ձևաչափը</h3><p>4 կադրանոց դասական ժապավեն կամ 8 կադրանոց երկշարք տարբերակ։</p></div>
+<div class="step"><img src="img/st/snowman.webp" alt=""><h3>Ժպտա՛</h3><p>Մեկ սեղմում, և խցիկը ինքը կնկարի բոլոր կադրերը՝ յուրաքանչյուրից առաջ 5 վայրկյան։</p></div>
+<div class="step"><img src="img/st/y2027.webp" alt=""><h3>Զարդարի՛ր և պահի՛ր</h3><p>Էֆեկտներ, տեքստ և տոնական սթիքերներ, հետո ներբեռնի՛ր բարձր որակով։</p></div>
+</div>
+</section>
+<footer>Ձյունե խցիկ · Շնորհավոր Նոր տարի և Սուրբ Ծնունդ</footer>
+</div>
+</section>
+
+<!-- ձևաչափ -->
+<style>
+.stage{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:90px 18px 40px;text-align:center}
+.stage h2{font-size:clamp(32px,4.4vw,48px)}
+.stage .sub{color:var(--mute);margin:12px 0 40px}
+.back{position:fixed;top:18px;left:18px;z-index:5;width:48px;height:48px;border-radius:50%;border:0;background:rgba(247,239,224,.1);display:grid;place-items:center;transition:background .3s}
+.back:hover{background:rgba(247,239,224,.2)}
+.formats{display:flex;flex-wrap:wrap;justify-content:center;gap:26px}
+.fmt{width:250px;border:0;border-radius:36px;padding:30px 24px 26px;background:linear-gradient(180deg,rgba(247,239,224,.12),rgba(247,239,224,.04));box-shadow:inset 0 0 0 1px rgba(247,239,224,.14);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.fmt:hover{transform:translateY(-8px) rotate(-1deg);box-shadow:inset 0 0 0 1px rgba(231,180,83,.7),0 30px 50px rgba(20,0,4,.35)}
+.mini{display:flex;gap:8px;justify-content:center;height:210px;margin-bottom:20px}
+.mini .col{display:flex;flex-direction:column;gap:7px;padding:8px;background:var(--cream);border-radius:6px;box-shadow:0 14px 24px rgba(20,0,4,.35)}
+.mini .col i{width:62px;flex:1;border-radius:3px;background:linear-gradient(160deg,#c4262c,#6e0a12)}
+.mini .col i:nth-child(2){background:linear-gradient(160deg,#e2b064,#8a5a22)}
+.mini .col i:nth-child(3){background:linear-gradient(160deg,#2f6b4c,#123524)}
+.mini .col i:nth-child(4){background:linear-gradient(160deg,#a8323a,#3d0a14)}
+.fmt b{display:block;font-family:var(--serif);font-size:26px;font-weight:700}
+.fmt small{color:var(--mute);font-size:14px}
+</style>
+<section class="screen" id="format" aria-label="Ձևաչափի ընտրություն">
+<button class="back" data-go="home" aria-label="Հետ"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
+<div class="stage">
+<h2>Ընտրի՛ր ժապավենը</h2>
+<p class="sub">Քանի՞ կադր ես ուզում</p>
+<div class="formats">
+<button class="fmt" data-shots="4"><div class="mini"><div class="col"><i></i><i></i><i></i><i></i></div></div><b>4 կադր</b><small>Դասական ժապավեն</small></button>
+<button class="fmt" data-shots="8"><div class="mini"><div class="col"><i></i><i></i><i></i><i></i></div><div class="col"><i></i><i></i><i></i><i></i></div></div><b>8 կադր</b><small>Երկու շարք</small></button>
+</div>
+</div>
+</section>
+
+<!-- նկարահանում -->
+<style>
+.cam{position:relative;width:min(92vw,760px,calc((100vh - 250px) * 4 / 3));aspect-ratio:4/3;border-radius:40px;padding:10px;background:linear-gradient(160deg,#f6dca2,#9a6a2c 40%,#f1d08a 60%,#6b4318);box-shadow:0 40px 80px rgba(20,0,4,.5)}
+.cam .in{position:relative;width:100%;height:100%;border-radius:32px;overflow:hidden;background:#1a0307}
+.cam video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.count{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:clamp(110px,22vw,220px);font-weight:700;color:var(--cream);text-shadow:0 6px 0 #a88b70,0 24px 40px rgba(0,0,0,.5);pointer-events:none}
+.count.go{animation:tick 1s var(--ease)}
+@keyframes tick{0%{transform:scale(1.6);opacity:0}25%{transform:scale(1);opacity:1}80%{opacity:1}100%{transform:scale(.8);opacity:0}}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.flash.go{animation:fl .7s ease-out}
+@keyframes fl{0%{opacity:.95}100%{opacity:0}}
+.tray{display:flex;gap:10px;justify-content:center;margin:24px 0;min-height:60px;flex-wrap:wrap}
+.tray i{width:64px;height:48px;border-radius:10px;background:rgba(247,239,224,.1);box-shadow:inset 0 0 0 1px rgba(247,239,224,.18);background-size:cover;background-position:center;transition:all .6s var(--ease)}
+.tray i.full{box-shadow:0 8px 16px rgba(20,0,4,.4),0 0 0 2px var(--cream);transform:translateY(-3px)}
+.fallback{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;background:radial-gradient(circle,#5e101b,#2a0509)}
+.fallback.on{display:flex}
+.camctl{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:22px;max-width:640px}
+.camctl p{margin:0;color:var(--mute)}
+.camctl input{position:absolute;width:1px;height:1px;opacity:0}
+.camctl label{cursor:pointer}
+.shootrow{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.lightbtn[aria-pressed=true]{background:#fff6e0;color:#8e1a25;box-shadow:0 0 0 6px rgba(255,240,200,.25),0 0 40px rgba(255,240,200,.6)}
+#booth.lit{background:radial-gradient(circle at 50% 45%,#fffaf0 0%,#ffe9c6 45%,#f3cfa0 100%)}
+#booth.lit .cam{box-shadow:0 0 0 14px rgba(255,255,255,.9),0 0 120px 40px rgba(255,248,230,.95)}
+#booth.lit .sub,#booth.lit .tray i{color:#6e1420}
+#booth.lit .back{background:rgba(110,20,32,.12);color:#6e1420}
+#booth.lit .tray i{background-color:rgba(110,20,32,.1)}
+.sflash{position:fixed;inset:0;z-index:80;background:#fff;opacity:0;pointer-events:none;transition:opacity .45s ease}
+.sflash.on{opacity:1;transition:none}
+@media(max-width:600px){.alt .btn{width:100%}.fallback img{width:64px}.fallback p{font-size:14px}}
+.alt{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.fallback small{color:var(--gold);font-size:14px}
+.fallback img{width:90px}
+#booth{transition:background .6s var(--ease)}
+.fallback p{margin:0;color:var(--mute);max-width:420px}
+.fallback label{cursor:pointer}
+.fallback input{position:absolute;width:1px;height:1px;opacity:0}
+</style>
+<section class="screen" id="booth" aria-label="Նկարահանում">
+<button class="back" data-go="format" aria-label="Հետ"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
+<div class="stage">
+<div class="cam"><div class="in">
+<video id="video" playsinline muted></video>
+<div class="count" id="count"></div>
+<div class="flash" id="flash"></div>
+<div class="fallback on" id="fallback">
+<img src="img/st/camera.webp" alt="">
+<p id="camState">Միացնում ենք տեսախցիկը…</p>
+</div>
+</div></div>
+<div class="camctl" id="camctl" hidden>
+<p id="fbText"></p>
+<div class="alt">
+<button class="btn" id="camOn">Կրկին փորձել</button>
+<label class="btn ghost" for="snap">Նկարել հեռախոսով</label>
+<input type="file" id="snap" accept="image/*" capture="user">
+<label class="btn ghost" for="files">Ընտրել պատկերասրահից</label>
+<input type="file" id="files" accept="image/*" multiple>
+</div>
+<small id="fbCount"></small>
+</div>
+<div class="tray" id="tray"></div>
+<div class="shootrow" id="shootrow" hidden><button class="btn ghost lightbtn" id="light" aria-pressed="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Լույս</button><button class="btn" id="shoot">Սկսել նկարահանումը</button></div>
+<p class="sub" id="boothHint" style="margin-top:14px">Սեղմի՛ր մեկ անգամ․ խցիկը կնկարի բոլոր կադրերը՝ առանց կանգ առնելու</p>
+</div>
+</section>
+
+<!-- տպում -->
+<style>
+.printer{position:relative;width:240px;height:300px;margin:0 auto 30px}
+.printer .box{position:absolute;left:0;right:0;top:0;height:120px;border-radius:30px;background:linear-gradient(180deg,#d33b44,#8e1a25);box-shadow:inset 0 -6px 0 rgba(0,0,0,.2),0 20px 40px rgba(20,0,4,.4)}
+.printer .slot{position:absolute;left:50px;right:50px;top:92px;height:10px;border-radius:6px;background:#1a0307}
+.printer .paper{position:absolute;left:70px;right:70px;top:97px;height:0;overflow:hidden;background:var(--cream);border-radius:0 0 4px 4px;box-shadow:0 10px 20px rgba(20,0,4,.3);animation:feed 2.6s var(--ease) forwards}
+.printer .paper::before{content:"";position:absolute;inset:8px;background:repeating-linear-gradient(180deg,#b3232d 0 38px,transparent 38px 46px)}
+.printer .paper::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.6) 50%,transparent 70%);animation:shine 1.4s linear infinite}
+@keyframes feed{to{height:200px}}
+@keyframes shine{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+</style>
+<section class="screen" id="print" aria-label="Տպում">
+<div class="stage">
+<div class="printer"><div class="box"></div><div class="slot"></div><div class="paper" id="paper"></div></div>
+<h2>Տպում ենք ժապավենը…</h2>
+<p class="sub">Մի քանի վայրկյան, և այն պատրաստ կլինի</p>
+</div>
+</section>
+
+<!-- խմբագրում -->
+<style>
+.editor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(20px,4vw,56px);align-items:start;padding:80px clamp(16px,4vw,56px) 40px;max-width:1240px;margin:0 auto;min-height:100vh}
+.pv{position:sticky;top:24px;display:grid;place-items:center;min-height:70vh}
+.pvbox{position:relative;box-shadow:0 30px 60px rgba(20,0,4,.45);border-radius:6px;touch-action:none}
+.pvbox canvas{display:block;border-radius:6px;width:100%;height:100%}
+.it{position:absolute;transform:translate(-50%,-50%);cursor:grab;user-select:none;touch-action:none;line-height:1.1;white-space:nowrap}
+.it img{display:block;width:100%;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
+.it.tx{font-family:var(--serif);font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,.45)}
+.it.sel{outline:2px dashed var(--gold);outline-offset:4px;border-radius:6px}
+.panel{display:flex;flex-direction:column;gap:22px}
+.panel h2{font-size:34px}
+.grp{border-radius:28px;padding:20px;background:linear-gradient(180deg,rgba(247,239,224,.09),rgba(247,239,224,.03));box-shadow:inset 0 0 0 1px rgba(247,239,224,.1)}
+.grp h3{font-family:var(--sans);font-size:15px;font-weight:600;margin-bottom:12px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:rgba(247,239,224,.08);box-shadow:inset 0 0 0 1px rgba(247,239,224,.2);transition:all .35s var(--ease)}
+.seg button[aria-pressed=true]{background:var(--cream);color:#8e1a25;font-weight:600}
+.sw{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.sw button{width:36px;height:36px;border-radius:50%;border:0;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25);transition:transform .3s var(--ease)}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--gold);transform:scale(1.08)}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.stk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.stk button{aspect-ratio:1;border:0;border-radius:16px;background:rgba(247,239,224,.07);padding:8px;transition:transform .35s var(--ease),background .3s}
+.stk button:hover{transform:translateY(-3px) scale(1.05);background:rgba(247,239,224,.14)}
+.stk img{width:100%;height:100%;object-fit:contain}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row input[type=text]{flex:1 1 180px;min-height:46px;border-radius:14px;border:0;padding:0 14px;font-size:16px;background:rgba(247,239,224,.1);box-shadow:inset 0 0 0 1px rgba(247,239,224,.22)}
+.tool{display:none;gap:8px;flex-wrap:wrap}
+.tool.on{display:flex}
+.small{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:rgba(247,239,224,.1);box-shadow:inset 0 0 0 1px rgba(247,239,224,.22)}
+@media(max-width:860px){.editor{grid-template-columns:minmax(0,1fr)}.pv{position:relative;top:0;min-height:0}}
+</style>
+<section class="screen" id="edit" aria-label="Խմբագրում">
+<button class="back" data-go="format" aria-label="Սկսել նորից"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
+<div class="editor">
+<div class="pv" id="pv"><div class="pvbox" id="pvbox"><canvas id="pvc"></canvas></div></div>
+<div class="panel">
+<h2>Զարդարի՛ր ժապավենը</h2>
+<div class="grp"><h3>Էֆեկտ</h3><div class="seg" data-k="effect"><button data-v="color">Գունավոր</button><button data-v="bw">Սև-սպիտակ</button><button data-v="booth">Ֆոտոխցիկի էֆեկտ</button></div></div>
+<div class="grp"><h3>Եզրեր</h3><div class="seg" data-k="frame"><button data-v="wide">Լայն ֆոն՝ մակագրությամբ</button><button data-v="even">Հավասար եզրեր</button></div>
+<div class="sw" id="bgs" aria-label="Ֆոնի գույն"></div></div>
+<div class="grp"><h3>Տեքստ</h3><div class="row"><input type="text" id="txt" maxlength="40" placeholder="Օրինակ՝ Շնորհավոր Նոր տարի" aria-label="Տեքստ"><button class="small" id="addTxt">Ավելացնել</button></div><div class="sw" id="tcs" aria-label="Տեքստի գույն"></div></div>
+<div class="grp"><h3>Սթիքերներ</h3><div class="tabs seg" data-k="gal"><button data-v="ny">Ամանոր</button><button data-v="fun">Զվարճալի</button><button data-v="words">Բառեր</button></div><div class="stk" id="stk"></div></div>
+<div class="tool" id="tool"><button class="small" id="minus">Փոքրացնել</button><button class="small" id="plus">Մեծացնել</button><button class="small" id="del">Ջնջել</button></div>
+<button class="btn" id="done" style="align-self:flex-start">Պատրաստ է՝ ներբեռնել</button>
+</div>
+</div>
+</section>
+
+<!-- արդյունք -->
+<style>
+#final .stage{padding-top:60px}
+.view3d{perspective:1500px;margin:10px auto 18px;height:min(64vh,660px);width:100%;display:grid;place-items:center;touch-action:none;cursor:grab;user-select:none}
+.view3d:active{cursor:grabbing}
+.bobber{animation:bob 6s ease-in-out infinite;transform-style:preserve-3d}
+.card3d{position:relative;transform-style:preserve-3d;will-change:transform}
+.card3d .f{display:block;max-height:min(62vh,640px);max-width:80vw;border-radius:6px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 40px 70px rgba(20,0,4,.55);pointer-events:none}
+.card3d .b{position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:6px;background:radial-gradient(circle at 50% 30%,#fffaf0,#f1e3c9);box-shadow:inset 0 0 0 6px #fffaf0,inset 0 0 0 7px rgba(142,26,37,.25),0 40px 70px rgba(20,0,4,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7em;padding:1.2em .9em;text-align:center;color:#6e1420;font-size:16px}
+.card3d .b img{width:3.2em}
+.card3d .b small{font-size:.8em;letter-spacing:.06em;color:#b3232d;font-weight:600}
+.card3d .b p{margin:0;font-family:var(--serif);font-size:1.15em;line-height:1.35;font-weight:500}
+.card3d .b em{font-style:normal;font-size:.7em;opacity:.6}
+.card3d .sheen{position:absolute;inset:0;border-radius:6px;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.32) 50%,transparent 65%);background-size:250% 100%;animation:sheen 4.5s ease-in-out infinite;pointer-events:none;backface-visibility:hidden}
+@keyframes sheen{0%,100%{background-position:120% 0}50%{background-position:-20% 0}}
+.hint{color:var(--mute);margin:0 0 22px}
+.acts{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+</style>
+<section class="screen" id="final" aria-label="Արդյունք">
+<div class="stage">
+<div class="view3d" id="view3d"><div class="bobber"><div class="card3d" id="card"><img class="f" id="outImg" alt="Պատրաստի լուսանկարների ժապավեն"><div class="b" id="back"><img src="img/st/star.webp" alt=""><small>Քո գուշակությունը</small><p id="fortune"></p><em>Ձյունե խցիկ · 2027</em></div><div class="sheen"></div></div></div></div>
+<p class="hint">Պտտի՛ր ժապավենը մատով. հետևում քո գուշակությունն է</p>
+<div class="acts"><button class="btn ghost" id="flip">Շրջել</button><button class="btn" id="dl">Ներբեռնել բարձր որակով</button><button class="btn ghost" id="share" hidden>Ուղարկել</button><button class="btn ghost" data-go="format">Նորից նկարվել</button></div>
+</div>
+</section>
+
+<div class="sflash" id="sflash" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const S = { shots: 4, photos: [], effect: 'color', frame: 'wide', bg: '#f7efe0', tc: '#f7efe0', gal: 'ny', items: [], sel: null, cache: {}, blob: null };
+const PW = 1200, PH = 900, G = 48;
+const STK = { ny: ['y2027', 'tree', 'snowman', 'hat', 'ballr', 'ballg', 'gift', 'star', 'flake', 'candy'], fun: ['heart', 'smiley', 'glasses', 'crown', 'flower', 'rainbow', 'balloon', 'sun', 'moon', 'bolt', 'donut', 'cherry', 'note', 'bubble', 'camera'], words: ['w_ser', 'w_ura', 'w_barev', 'w_happy', 'w_wow'] };
+const BGS = ['#f7efe0', '#ffffff', '#b3232d', '#2f6b50', '#e7b453', '#000000'];
+const TCS = ['#f7efe0', '#8e1a25', '#2f6b50', '#e7b453', '#000000'];
+const FORTUNES = ['Նոր տարում քեզ սպասում է անսպասելի, բայց շատ հաճելի հանդիպում։', 'Շուտով մի փոքրիկ երազանք կիրականանա։ Ուշադի՛ր եղիր նշաններին։', 'Այս տարի կսովորես մի բան, որի մասին վաղուց էիր մտածում։', 'Քո ժպիտը մեկին կփրկի տխուր օրից։ Ավելի հաճախ ժպտա՛։', 'Ճամփորդություն է սպասվում։ Պայուսակդ պատրաստ պահի՛ր։', 'Ամենալավ նորությունը կգա այնտեղից, որտեղից չես սպասում։', 'Գարնանը նոր սկիզբ է լինելու։ Մի՛ վախեցիր փոփոխություններից։', 'Մի հին ընկեր շուտով կհիշի քեզ ջերմ խոսքով։', 'Քո համբերությունը վարձատրվելու է։ Մի քիչ էլ է մնացել։', 'Այս տարի տունդ լի կլինի ծիծաղով և հյուրերով։', 'Հաջողությունը քո կողքին է։ Համարձակ եղի՛ր և առաջին քայլն արա՛։', 'Շուտով մի նվեր կստանաս, որը քեզ ամբողջ օրը կժպտեցնի։'];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const imgCache = {};
+const loadImg = src => imgCache[src] || (imgCache[src] = new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; }));
+
+const toast = (m) => { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 3800); };
+
+/* ձյուն */
+const snow = $('snow');
+for (let i = 0; i < 34; i++) { const f = document.createElement('i'); const s = 3 + Math.random() * 6; f.style.cssText = `left:${Math.random() * 100}%;width:${s}px;height:${s}px;opacity:${.35 + Math.random() * .5};animation-duration:${10 + Math.random() * 14}s;animation-delay:-${Math.random() * 20}s`; snow.appendChild(f); }
+/* գնդիկներ */
+const dots = [[8, 30, 2.2, 1], [16, 22, 1.2, 0], [5, 46, 1.4, 1], [46, 6, 1.3, 0], [82, 26, 1.6, 1], [90, 36, 1.2, 0], [94, 50, 1.8, 1], [40, 20, 1.1, 1], [70, 9, 1.2, 0]];
+$('dots').innerHTML = dots.map((d, i) => `<span class="dot" style="left:${d[0]}%;top:${d[1]}%;width:${d[2]}%;animation-delay:-${i * .6}s;background:${d[3] ? 'radial-gradient(circle at 35% 30%,#ffe7a8,#e2ad52 55%,#a8741e)' : 'radial-gradient(circle at 35% 30%,#fff,#f3e8d6 60%,#cdb79a)'}"></span>`).join('');
+
+/* էկրաններ */
+let cur = 'intro';
+function show(id) {
+  if (id === cur) return;
+  if (cur === 'booth') stopCam();
+  $(cur).classList.remove('on'); $(id).classList.add('on'); $(id).scrollTop = 0; cur = id;
+  if (id === 'booth') startBooth();
+}
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-go]'); if (g) { e.preventDefault(); show(g.dataset.go); }
+  const sc = e.target.closest('[data-scroll]'); if (sc) { e.preventDefault(); $(sc.dataset.scroll).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }
+});
+setTimeout(() => show('home'), reduce ? 300 : 2900);
+
+document.querySelectorAll('.fmt').forEach(b => b.addEventListener('click', () => { S.shots = +b.dataset.shots; show('booth'); }));
+
+/* տեսախցիկ */
+let stream = null, busy = false;
+function startBooth() {
+  S.photos = []; busy = false;
+  $('tray').innerHTML = Array.from({ length: S.shots }, () => '<i></i>').join('');
+  $('shoot').disabled = false; $('shootrow').hidden = true; $('boothHint').hidden = true;
+  $('fallback').classList.add('on'); $('camState').textContent = 'Միացնում ենք տեսախցիկը…'; $('camctl').hidden = true;
+  openCam();
+}
+async function openCam() {
+  $('camState').textContent = 'Միացնում ենք տեսախցիկը…';
+  try {
+    if (!navigator.mediaDevices?.getUserMedia) throw { name: 'NoApi' };
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 1600 }, height: { ideal: 1200 } }, audio: false });
+    const v = $('video'); v.srcObject = stream; await v.play();
+    $('fallback').classList.remove('on'); $('camctl').hidden = true; $('shootrow').hidden = false; $('boothHint').hidden = false;
+  } catch (e) {
+    const denied = e && (e.name === 'NotAllowedError' || e.name === 'SecurityError');
+    $('camState').textContent = denied ? 'Տեսախցիկի թույլտվություն չկա' : 'Տեսախցիկը չմիացավ';
+    $('fbText').textContent = denied ? 'Թույլատրի՛ր տեսախցիկը բրաուզերի կարգավորումներում և սեղմի՛ր «Կրկին փորձել», կամ նկարվի՛ր հեռախոսով։' : 'Կարող ես նկարվել հեռախոսով կամ ընտրել լուսանկարներ։';
+    $('camctl').hidden = false; updCount();
+  }
+}
+$('camOn').addEventListener('click', openCam);
+let light = false;
+$('light').addEventListener('click', () => { light = !light; $('light').setAttribute('aria-pressed', light); $('booth').classList.toggle('lit', light);
+  try { const tr = stream && stream.getVideoTracks()[0]; if (tr && tr.getCapabilities && tr.getCapabilities().torch) tr.applyConstraints({ advanced: [{ torch: light }] }); } catch (e) { } });
+function updCount() { const n = S.photos.length; $('fbCount').textContent = n ? `Ավելացված է ${n}/${S.shots} լուսանկար` : `Անհրաժեշտ է ${S.shots} լուսանկար`; }
+function stopCam() { if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; } $('booth').classList.remove('lit'); light = false; $('light').setAttribute('aria-pressed', 'false'); }
+const wait = ms => new Promise(r => setTimeout(r, ms));
+function crop43(src, w, h, mirror) {
+  const c = document.createElement('canvas'); c.width = PW; c.height = PH; const x = c.getContext('2d');
+  const r = PW / PH; let sw = w, sh = w / r; if (sh > h) { sh = h; sw = h * r; }
+  if (mirror) { x.translate(PW, 0); x.scale(-1, 1); }
+  x.drawImage(src, (w - sw) / 2, (h - sh) / 2, sw, sh, 0, 0, PW, PH); return c;
+}
+function addThumb(c, i) { const t = $('tray').children[i]; t.style.backgroundImage = `url(${c.toDataURL('image/jpeg', .6)})`; t.classList.add('full'); }
+$('shoot').addEventListener('click', async () => {
+  if (busy || !stream) return; busy = true; $('shoot').disabled = true; $('boothHint').hidden = true;
+  const v = $('video'), cnt = $('count'), fl = $('flash');
+  for (let i = 0; i < S.shots; i++) {
+    for (let n = 5; n >= 1; n--) { cnt.textContent = n; cnt.classList.remove('go'); void cnt.offsetWidth; cnt.classList.add('go'); await wait(1000); }
+    cnt.textContent = '';
+    if (light) { $('sflash').classList.add('on'); await wait(220); }
+    const c = crop43(v, v.videoWidth, v.videoHeight, true); S.photos.push(c); addThumb(c, i);
+    if (light) $('sflash').classList.remove('on');
+    else { fl.classList.remove('go'); void fl.offsetWidth; fl.classList.add('go'); }
+    await wait(800);
+  }
+  stopCam(); toPrint();
+});
+async function addFiles(e) {
+  const fs = [...e.target.files]; e.target.value = ''; if (!fs.length) return;
+  for (const f of fs) {
+    if (S.photos.length >= S.shots) break;
+    try { const im = await loadImg(URL.createObjectURL(f)); const c = crop43(im, im.naturalWidth, im.naturalHeight, false); addThumb(c, S.photos.length); S.photos.push(c); } catch (er) { toast('Չհաջողվեց բացել լուսանկարը'); }
+  }
+  updCount();
+  if (S.photos.length >= S.shots) setTimeout(toPrint, 700);
+}
+$('files').addEventListener('change', addFiles);
+$('snap').addEventListener('change', addFiles);
+
+function toPrint() {
+  const p = $('paper'); p.style.animation = 'none'; void p.offsetWidth; p.style.animation = '';
+  show('print'); S.cache = {}; S.items = []; S.sel = null;
+  setTimeout(() => { show('edit'); render(); }, reduce ? 400 : 3000);
+}
+
+/* էֆեկտներ */
+function effect(src, kind) {
+  const c = document.createElement('canvas'); c.width = PW; c.height = PH; const x = c.getContext('2d'); x.drawImage(src, 0, 0);
+  if (kind === 'color') return c;
+  const d = x.getImageData(0, 0, PW, PH), p = d.data;
+  const grain = kind === 'booth' ? Float32Array.from({ length: (PW >> 1) * (PH >> 1) }, () => (Math.random() - .5) * 64) : null;
+  for (let i = 0; i < p.length; i += 4) {
+    let r = p[i], g = p[i + 1], b = p[i + 2]; const l = .299 * r + .587 * g + .114 * b;
+    if (kind === 'bw') { const v = Math.max(0, Math.min(255, (l - 128) * 1.18 + 128)); p[i] = p[i + 1] = p[i + 2] = v; }
+    else {
+      const px = (i / 4) % PW, py = (i / 4 / PW) | 0, dx = px / PW - .5, dy = py / PH - .5;
+      const vg = 1 - Math.min(.8, (dx * dx + dy * dy) * 2.1);
+      let y = (l - 128) * 1.45 + 112; y = y < 0 ? 0 : y > 255 ? 255 : y;
+      const n = (grain[((py >> 1) * (PW >> 1) + (px >> 1)) % grain.length] + (Math.random() - .5) * 26);
+      const v = y * vg + n;
+      p[i] = v * 1.06 + 14; p[i + 1] = v * .9 + 4; p[i + 2] = v * .7 - 2;
+    }
+  }
+  x.putImageData(d, 0, 0);
+  if (kind === 'booth') {
+    const lg = x.createRadialGradient(PW * .08, PH * .05, 0, PW * .08, PH * .05, PW * .7); lg.addColorStop(0, 'rgba(255,150,70,.28)'); lg.addColorStop(1, 'rgba(255,150,70,0)');
+    x.globalCompositeOperation = 'screen'; x.fillStyle = lg; x.fillRect(0, 0, PW, PH);
+    x.globalCompositeOperation = 'source-over'; x.fillStyle = 'rgba(255,245,225,.55)';
+    for (let k = 0; k < 40; k++) { x.beginPath(); x.arc(Math.random() * PW, Math.random() * PH, Math.random() * 1.8 + .4, 0, 7); x.fill(); }
+  }
+  return c;
+}
+const photosFx = () => S.cache[S.effect] || (S.cache[S.effect] = S.photos.map(p => effect(p, S.effect)));
+
+/* շարվածք */
+function layout() {
+  const cols = S.shots === 8 ? 2 : 1, rows = 4;
+  const m = S.frame === 'wide' ? { s: 90, t: 90, b: 330 } : { s: G, t: G, b: G };
+  return { cols, rows, m, W: cols * PW + (cols - 1) * G + 2 * m.s, H: rows * PH + (rows - 1) * G + m.t + m.b };
+}
+function lightBg(c) { const n = parseInt(c.slice(1), 16); return ((n >> 16) * .3 + ((n >> 8) & 255) * .59 + (n & 255) * .11) > 140; }
+function compose() {
+  const L = layout(), c = document.createElement('canvas'); c.width = L.W; c.height = L.H; const x = c.getContext('2d');
+  x.fillStyle = S.bg; x.fillRect(0, 0, L.W, L.H);
+  const ph = photosFx();
+  for (let i = 0; i < S.shots; i++) {
+    const col = S.shots === 8 ? Math.floor(i / 4) : 0, row = i % 4;
+    const px = L.m.s + col * (PW + G), py = L.m.t + row * (PH + G);
+    x.save(); x.beginPath(); x.roundRect ? x.roundRect(px, py, PW, PH, 10) : x.rect(px, py, PW, PH); x.clip(); x.drawImage(ph[i], px, py); x.restore();
+  }
+  if (S.frame === 'wide') {
+    const ink = lightBg(S.bg) ? '#8e1a25' : '#f7efe0';
+    x.fillStyle = ink; x.textAlign = 'center';
+    x.font = `700 ${S.shots === 8 ? 110 : 92}px 'Noto Serif Armenian', serif`;
+    x.fillText('Ձյունե խցիկ', L.W / 2, L.H - 175);
+    const d = new Date(); x.globalAlpha = .75; x.font = `500 46px 'Noto Sans Armenian', sans-serif`;
+    x.fillText(`Ամանոր 2027 · ${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}.${d.getFullYear()}`, L.W / 2, L.H - 95);
+    x.globalAlpha = 1;
+  }
+  return c;
+}
+async function drawItems(c) {
+  const x = c.getContext('2d'), W = c.width, H = c.height;
+  for (const it of S.items) {
+    if (it.t === 'st') { const im = await loadImg(`img/st/${it.k}.webp`); const w = it.s * W, h = w * im.naturalHeight / im.naturalWidth; x.save(); x.shadowColor = 'rgba(0,0,0,.25)'; x.shadowBlur = w * .06; x.shadowOffsetY = w * .03; x.drawImage(im, it.x * W - w / 2, it.y * H - h / 2, w, h); x.restore(); }
+    else { x.save(); x.fillStyle = it.c; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `700 ${it.s * W}px 'Noto Serif Armenian', serif`; x.shadowColor = 'rgba(0,0,0,.45)'; x.shadowBlur = it.s * W * .14; x.shadowOffsetY = it.s * W * .03; x.fillText(it.v, it.x * W, it.y * H); x.restore(); }
+  }
+  return c;
+}
+
+/* նախադիտում */
+function render() {
+  const c = compose(), L = layout(), pv = $('pv'), box = $('pvbox'), cv = $('pvc');
+  const maxH = Math.min(innerHeight * .82, 900), maxW = pv.clientWidth || 360;
+  const sc = Math.min(maxH / L.H, maxW / L.W);
+  box.style.width = L.W * sc + 'px'; box.style.height = L.H * sc + 'px';
+  cv.width = Math.round(L.W * sc * devicePixelRatio); cv.height = Math.round(L.H * sc * devicePixelRatio);
+  cv.getContext('2d').drawImage(c, 0, 0, cv.width, cv.height);
+  drawOverlay();
+  document.querySelectorAll('.seg').forEach(s => s.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', S[s.dataset.k] === b.dataset.v)));
+  [...$('bgs').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.c === S.bg));
+  [...$('tcs').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.c === S.tc));
+  $('stk').innerHTML = STK[S.gal].map(k => `<button data-k="${k}" aria-label="Սթիքեր"><img src="img/st/${k}.webp" alt=""></button>`).join('');
+}
+function drawOverlay() {
+  const box = $('pvbox'); box.querySelectorAll('.it').forEach(n => n.remove());
+  const W = box.clientWidth;
+  S.items.forEach((it, i) => {
+    const n = document.createElement('div'); n.className = 'it' + (it.t === 'tx' ? ' tx' : '') + (S.sel === i ? ' sel' : ''); n.dataset.i = i;
+    n.style.left = it.x * 100 + '%'; n.style.top = it.y * 100 + '%';
+    if (it.t === 'st') { n.style.width = it.s * 100 + '%'; const im = document.createElement('img'); im.src = `img/st/${it.k}.webp`; im.alt = ''; n.appendChild(im); }
+    else { n.textContent = it.v; n.style.fontSize = it.s * W + 'px'; n.style.color = it.c; }
+    box.appendChild(n);
+  });
+  $('tool').classList.toggle('on', S.sel !== null);
+}
+document.querySelectorAll('.seg').forEach(s => s.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S[s.dataset.k] = b.dataset.v; render(); }));
+$('bgs').innerHTML = BGS.map(c => `<button data-c="${c}" style="background:${c}" aria-label="Ֆոնի գույն"></button>`).join('');
+$('tcs').innerHTML = TCS.map(c => `<button data-c="${c}" style="background:${c}" aria-label="Տեքստի գույն"></button>`).join('');
+$('bgs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.bg = b.dataset.c; render(); } });
+$('tcs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.tc = b.dataset.c; if (S.sel !== null && S.items[S.sel].t === 'tx') S.items[S.sel].c = S.tc; render(); });
+$('stk').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.items.push({ t: 'st', k: b.dataset.k, x: .3 + Math.random() * .4, y: .2 + Math.random() * .5, s: (b.dataset.k.startsWith('w_') ? 1.5 : 1) * (S.shots === 8 ? .14 : .24) }); S.sel = S.items.length - 1; drawOverlay(); });
+$('addTxt').addEventListener('click', () => { const v = $('txt').value.trim(); if (!v) { $('txt').focus(); return; } S.items.push({ t: 'tx', v, x: .5, y: S.frame === 'wide' ? .5 : .5, s: S.shots === 8 ? .06 : .1, c: S.tc }); S.sel = S.items.length - 1; $('txt').value = ''; drawOverlay(); });
+$('txt').addEventListener('keydown', e => { if (e.key === 'Enter') $('addTxt').click(); });
+$('plus').addEventListener('click', () => { if (S.sel === null) return; S.items[S.sel].s *= 1.15; drawOverlay(); });
+$('minus').addEventListener('click', () => { if (S.sel === null) return; S.items[S.sel].s /= 1.15; drawOverlay(); });
+$('del').addEventListener('click', () => { if (S.sel === null) return; S.items.splice(S.sel, 1); S.sel = null; drawOverlay(); });
+/* քաշել */
+let drag = null;
+$('pvbox').addEventListener('pointerdown', e => {
+  const n = e.target.closest('.it'); const box = $('pvbox');
+  if (!n) { S.sel = null; drawOverlay(); return; }
+  const i = +n.dataset.i; S.sel = i; drawOverlay();
+  const r = box.getBoundingClientRect(); drag = { i, r, ox: e.clientX - S.items[i].x * r.width, oy: e.clientY - S.items[i].y * r.height };
+  box.setPointerCapture(e.pointerId); e.preventDefault();
+});
+$('pvbox').addEventListener('pointermove', e => {
+  if (!drag) return; const it = S.items[drag.i];
+  it.x = Math.max(0, Math.min(1, (e.clientX - drag.ox) / drag.r.width)); it.y = Math.max(0, Math.min(1, (e.clientY - drag.oy) / drag.r.height));
+  const n = $('pvbox').querySelector(`.it[data-i="${drag.i}"]`); if (n) { n.style.left = it.x * 100 + '%'; n.style.top = it.y * 100 + '%'; }
+});
+$('pvbox').addEventListener('pointerup', () => { drag = null; });
+$('pvbox').addEventListener('wheel', e => { if (S.sel === null) return; e.preventDefault(); S.items[S.sel].s *= e.deltaY < 0 ? 1.06 : 1 / 1.06; drawOverlay(); }, { passive: false });
+addEventListener('resize', () => { if (cur === 'edit') render(); });
+
+/* ներբեռնում */
+let dlApi = null;
+(async () => { try { dlApi = window.claude ? await window.claude.use('downloads') : null; } catch (e) { dlApi = null; } })();
+async function saveBlob() {
+  const name = `dzyune-khtsik-${Date.now()}.jpg`;
+  if (dlApi) {
+    try { await dlApi.save({ filename: name, data: S.blob }); toast('Ժապավենը պահպանվեց'); } catch (e) { if (e && e.code !== 'declined') toast('Ներբեռնումը չհաջողվեց'); }
+    return;
+  }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(S.blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  toast('Ժապավենը ներբեռնվում է');
+}
+$('done').addEventListener('click', async () => {
+  $('done').disabled = true;
+  try { await document.fonts.ready; } catch (e) { }
+  const c = await drawItems(compose());
+  S.blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .95));
+  $('outImg').src = URL.createObjectURL(S.blob);
+  $('fortune').textContent = FORTUNES[Math.floor(Math.random() * FORTUNES.length)];
+  R3.ry = reduce ? 0 : -540; R3.rx = 0; R3.vy = 0; R3.t0 = performance.now(); R3.intro = !reduce; R3.idle = performance.now();
+  $('share').hidden = !(navigator.canShare && navigator.canShare({ files: [new File([S.blob], 'a.jpg', { type: 'image/jpeg' })] }));
+  show('final'); $('done').disabled = false; setTimeout(fitBack, 60);
+  saveBlob();
+});
+$('dl').addEventListener('click', saveBlob);
+/* 3D պտտում */
+const R3 = { ry: 0, rx: 0, vy: 0, vx: 0, drag: null, idle: 0, intro: false, t0: 0, flipTo: null };
+const ease = k => 1 - Math.pow(1 - k, 3);
+function fitBack() { const f = $('outImg'); if (f.clientWidth) $('back').style.fontSize = Math.max(11, Math.min(22, f.clientWidth / 11)) + 'px'; }
+$('outImg').addEventListener('load', fitBack); addEventListener('resize', fitBack);
+function tick(now) {
+  if (cur === 'final') {
+    if (R3.intro) { const k = Math.min(1, (now - R3.t0) / 1700); R3.ry = -540 + 525 * ease(k); if (k >= 1) { R3.intro = false; R3.idle = now; } }
+    else if (R3.flipTo !== null) { R3.ry += (R3.flipTo - R3.ry) * .1; if (Math.abs(R3.flipTo - R3.ry) < .3) { R3.ry = R3.flipTo; R3.flipTo = null; R3.idle = now; } }
+    else if (!R3.drag) {
+      R3.ry += R3.vy; R3.vy *= .95; R3.rx += R3.vx; R3.vx *= .9; R3.rx *= .94;
+      if (!reduce && now - R3.idle > 3500 && Math.abs(R3.vy) < .05) R3.ry += .22;
+    }
+    $('card').style.transform = `rotateX(${R3.rx}deg) rotateY(${R3.ry}deg)`;
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+const v3 = $('view3d');
+v3.addEventListener('pointerdown', e => { R3.drag = { x: e.clientX, y: e.clientY }; R3.intro = false; R3.flipTo = null; R3.vy = 0; v3.setPointerCapture(e.pointerId); });
+v3.addEventListener('pointermove', e => { if (!R3.drag) return; const dx = e.clientX - R3.drag.x, dy = e.clientY - R3.drag.y; R3.drag = { x: e.clientX, y: e.clientY }; R3.ry += dx * .55; R3.rx = Math.max(-28, Math.min(28, R3.rx - dy * .3)); R3.vy = dx * .55; R3.vx = -dy * .05; });
+const endDrag = () => { if (R3.drag) { R3.drag = null; R3.idle = performance.now(); } };
+v3.addEventListener('pointerup', endDrag); v3.addEventListener('pointercancel', endDrag);
+$('flip').addEventListener('click', () => { R3.intro = false; R3.vy = 0; R3.flipTo = Math.round((R3.ry + 180) / 180) * 180; });
+$('share').addEventListener('click', async () => { try { await navigator.share({ files: [new File([S.blob], 'dzyune-khtsik.jpg', { type: 'image/jpeg' })], title: 'Ձյունե խցիկ' }); } catch (e) { } });
+}
+</script>
+</body>
+</html>
