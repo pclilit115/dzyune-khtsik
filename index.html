@@ -254,10 +254,13 @@ footer{padding:30px 0 40px;color:var(--mute);font-size:14px;text-align:center}
 .pv{position:sticky;top:24px;display:grid;place-items:center;min-height:70vh}
 .pvbox{position:relative;box-shadow:0 30px 60px rgba(20,0,4,.45);border-radius:6px;touch-action:none}
 .pvbox canvas{display:block;border-radius:6px;width:100%;height:100%}
-.it{position:absolute;transform:translate(-50%,-50%);cursor:grab;user-select:none;touch-action:none;line-height:1.1;white-space:nowrap}
+.it{position:absolute;transform:translate(-50%,-50%) rotate(var(--r,0rad));cursor:grab;user-select:none;touch-action:none;line-height:1.1;white-space:nowrap}
 .it img{display:block;width:100%;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
 .it.tx{font-family:var(--serif);font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,.45)}
-.it.sel{outline:2px dashed var(--gold);outline-offset:4px;border-radius:6px}
+.it.sel{outline:2px dashed var(--gold);outline-offset:4px;border-radius:10px}
+.pvbox{transform-origin:50% 0;will-change:transform}
+#edit{overflow-anchor:none}
+.gest{color:var(--mute);font-size:13px;margin:-8px 0 0}
 .panel{display:flex;flex-direction:column;gap:22px}
 .panel h2{font-size:34px}
 .grp{border-radius:28px;padding:20px;background:linear-gradient(180deg,rgba(247,239,224,.09),rgba(247,239,224,.03));box-shadow:inset 0 0 0 1px rgba(247,239,224,.1)}
@@ -269,7 +272,7 @@ footer{padding:30px 0 40px;color:var(--mute);font-size:14px;text-align:center}
 .sw button{width:36px;height:36px;border-radius:50%;border:0;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25);transition:transform .3s var(--ease)}
 .sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--gold);transform:scale(1.08)}
 .tabs{display:flex;gap:8px;margin-bottom:12px}
-.stk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.stk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-height:340px;overflow-y:auto;padding:4px}
 .stk button{aspect-ratio:1;border:0;border-radius:16px;background:rgba(247,239,224,.07);padding:8px;transition:transform .35s var(--ease),background .3s}
 .stk button:hover{transform:translateY(-3px) scale(1.05);background:rgba(247,239,224,.14)}
 .stk img{width:100%;height:100%;object-fit:contain}
@@ -278,7 +281,7 @@ footer{padding:30px 0 40px;color:var(--mute);font-size:14px;text-align:center}
 .tool{display:none;gap:8px;flex-wrap:wrap}
 .tool.on{display:flex}
 .small{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:rgba(247,239,224,.1);box-shadow:inset 0 0 0 1px rgba(247,239,224,.22)}
-@media(max-width:860px){.editor{grid-template-columns:minmax(0,1fr)}.pv{position:relative;top:0;min-height:0}}
+@media(max-width:860px){.editor{grid-template-columns:minmax(0,1fr);padding-top:70px;gap:18px}.pv{position:sticky;top:0;z-index:6;min-height:0;display:block;padding:12px 0 16px;margin:0 -16px;background:linear-gradient(180deg,rgba(74,11,21,.97) 82%,rgba(74,11,21,0));backdrop-filter:blur(6px)}.pvbox{margin:0 auto}}
 </style>
 <section class="screen" id="edit" aria-label="Խմբագրում">
 <button class="back" data-go="format" aria-label="Սկսել նորից"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
@@ -291,7 +294,8 @@ footer{padding:30px 0 40px;color:var(--mute);font-size:14px;text-align:center}
 <div class="sw" id="bgs" aria-label="Ֆոնի գույն"></div></div>
 <div class="grp"><h3>Տեքստ</h3><div class="row"><input type="text" id="txt" maxlength="40" placeholder="Օրինակ՝ Շնորհավոր Նոր տարի" aria-label="Տեքստ"><button class="small" id="addTxt">Ավելացնել</button></div><div class="sw" id="tcs" aria-label="Տեքստի գույն"></div></div>
 <div class="grp"><h3>Սթիքերներ</h3><div class="tabs seg" data-k="gal"><button data-v="ny">Ամանոր</button><button data-v="fun">Զվարճալի</button><button data-v="words">Բառեր</button></div><div class="stk" id="stk"></div></div>
-<div class="tool" id="tool"><button class="small" id="minus">Փոքրացնել</button><button class="small" id="plus">Մեծացնել</button><button class="small" id="del">Ջնջել</button></div>
+<div class="tool" id="tool"><button class="small" id="minus">Փոքրացնել</button><button class="small" id="plus">Մեծացնել</button><button class="small" id="rot">Պտտել</button><button class="small" id="del">Ջնջել</button></div>
+<p class="gest">Հեռախոսում սթիքերն ու տեքստը երկու մատով կարող ես մեծացնել, փոքրացնել և պտտել։</p>
 <button class="btn" id="done" style="align-self:flex-start">Ավարտել և ներբեռնել</button>
 </div>
 </div>
@@ -331,7 +335,7 @@ footer{padding:30px 0 40px;color:var(--mute);font-size:14px;text-align:center}
 const $ = id => document.getElementById(id);
 const S = { shots: 4, photos: [], effect: 'color', frame: 'wide', bg: '#f7efe0', tc: '#f7efe0', gal: 'ny', items: [], sel: null, cache: {}, blob: null };
 const PW = 1200, PH = 900, G = 48;
-const STK = { ny: ['y2027', 'tree', 'snowman', 'hat', 'ballr', 'ballg', 'gift', 'star', 'flake', 'candy'], fun: ['heart', 'smiley', 'glasses', 'crown', 'flower', 'rainbow', 'balloon', 'sun', 'moon', 'bolt', 'donut', 'cherry', 'note', 'bubble', 'camera'], words: ['w_ser', 'w_ura', 'w_barev', 'w_happy', 'w_wow'] };
+const STK = { ny: ['penguin', 'bear', 'deer', 'ginger', 'mug', 'orn', 'mitten', 'starf', 'y2027', 'tree', 'snowman', 'hat', 'ballr', 'ballg', 'gift', 'star', 'flake', 'candy'], fun: ['cat', 'cloudf', 'heart', 'smiley', 'glasses', 'crown', 'flower', 'rainbow', 'balloon', 'sun', 'moon', 'bolt', 'donut', 'cherry', 'note', 'bubble', 'camera'], words: ['w_ser', 'w_ura', 'w_barev', 'w_happy', 'w_wow'] };
 const BGS = ['#f7efe0', '#ffffff', '#b3232d', '#2f6b50', '#e7b453', '#000000'];
 const TCS = ['#f7efe0', '#8e1a25', '#2f6b50', '#e7b453', '#000000'];
 const FORTUNES = ['Այս տարի կհասնես մի բարձունքի, որը նախկինում անհասանելի էր թվում։', 'Քո ուժն ավելի մեծ է, քան կարծում ես։ Վստահի՛ր ինքդ քեզ։', 'Ամեն փոքր քայլ քեզ մոտեցնում է մեծ երազանքին։', 'Այն, ինչ այսօր սկսես, վաղը քեզ հպարտություն կպատճառի։', 'Քո աշխատանքը շուտով կգնահատվի։ Մի՛ կանգնիր։', 'Համարձակությունդ քեզ դռներ կբացի, որոնց մասին դեռ չգիտես։', 'Այս տարի քո մեջ նոր տաղանդ կբացահայտես։', 'Դժվարությունները ժամանակավոր են, իսկ քո ուժը՝ մշտական։', 'Հաջողությունն արդեն ճանապարհին է։ Պատրաստ եղի՛ր այն դիմավորելու։', 'Դու ավելին ես, քան քո վախերը։', 'Լավագույն օրերդ դեռ առջևում են։', 'Այս տարի կանես այն, ինչ վաղուց հետաձգում էիր, և կզարմանաս, թե որքան հեշտ էր։', 'Ամեն օր նոր հնարավորություն է։ Մի՛ բաց թող այն։', 'Քո երազանքները մեծ են, որովհետև դու կարող ես դրանք իրականացնել։', 'Մի հանդիպում քո տարին կփոխի դեպի լավը։', 'Հավատա՛ ինքդ քեզ, և ամեն ինչ կստացվի։', 'Քո բարությունը հարյուրապատիկ կվերադառնա քեզ։', 'Նոր տարին քեզ կբերի նոր ընկերներ ու նոր սկիզբ։', 'Այն, ինչ այսօր անհնար է թվում, վաղը կդառնա քո հաղթանակը։', 'Քո համբերությունը շուտով կվարձատրվի։ Մի քիչ էլ է մնացել։', 'Ճամփորդություն է սպասվում։ Պայուսակդ պատրաստ պահի՛ր։', 'Ամենալավ նորությունը կգա այնտեղից, որտեղից չես սպասում։', 'Մի հին ընկեր շուտով կհիշի քեզ ջերմ խոսքով։', 'Այս տարի տունդ լի կլինի ծիծաղով և հյուրերով։', 'Հաջողությունը քո կողքին է։ Համարձակ եղի՛ր և առաջին քայլն արա՛։', 'Քո ժպիտը մեկին կփրկի տխուր օրից։ Ավելի հաճախ ժպտա՛։', 'Շուտով մի փոքրիկ երազանք կիրականանա։ Ուշադիր եղիր նշաններին։', 'Դու ստեղծված ես մեծ գործերի համար։ Սկսի՛ր այսօր։', 'Ամեն մերժում քեզ մոտեցնում է մեծ հաջողության։', 'Քո էներգիան այս տարի ուրիշներին էլ կոգեշնչի։', 'Սկսի՛ր փոքրից, երազի՛ր մեծ, և ոչինչ քեզ չի կանգնեցնի։', 'Այս տարի կսովորես մի բան, որի մասին վաղուց էիր մտածում։', 'Քո ճանապարհը յուրահատուկ է։ Մի՛ համեմատիր այն ուրիշների ճանապարհի հետ։', 'Այս տարին քո տարին է լինելու։ Պարզապես սկսի՛ր։', 'Ներսիդ լույսն ավելի պայծառ է, քան բոլոր տոնական լույսերը։', 'Վաղը կարթնանաս նոր գաղափարով, որը կարող է ամեն ինչ փոխել։', 'Քո ջանքերն աննկատ չեն մնա։ Շուտով լավ լուր կլսես։', 'Վստահությունը քո նոր գերուժն է։', 'Նոր տարում քեզ սպասում է անսպասելի, բայց շատ հաճելի հանդիպում։', 'Այս տարի կզարմացնես բոլորին, ամենից առաջ՝ ինքդ քեզ։'];
@@ -444,16 +448,16 @@ function effect(src, kind) {
     if (kind === 'bw') { const v = Math.max(0, Math.min(255, (l - 128) * 1.18 + 128)); p[i] = p[i + 1] = p[i + 2] = v; }
     else {
       const px = (i / 4) % PW, py = (i / 4 / PW) | 0, dx = px / PW - .5, dy = py / PH - .5;
-      const vg = 1 - Math.min(.8, (dx * dx + dy * dy) * 2.1);
-      let y = (l - 128) * 1.45 + 112; y = y < 0 ? 0 : y > 255 ? 255 : y;
+      const vg = 1 - Math.min(.4, (dx * dx + dy * dy) * 1.1);
+      let y = (l - 128) * 1.18 + 138; y = y < 0 ? 0 : y > 255 ? 255 : y;
       const n = (grain[((py >> 1) * (PW >> 1) + (px >> 1)) % grain.length] + (Math.random() - .5) * 26);
       const v = y * vg + n;
-      p[i] = v * 1.06 + 14; p[i + 1] = v * .9 + 4; p[i + 2] = v * .7 - 2;
+      p[i] = v * 1.04 + 14; p[i + 1] = v * .95 + 8; p[i + 2] = v * .8 + 4;
     }
   }
   x.putImageData(d, 0, 0);
   if (kind === 'booth') {
-    const lg = x.createRadialGradient(PW * .08, PH * .05, 0, PW * .08, PH * .05, PW * .7); lg.addColorStop(0, 'rgba(255,150,70,.28)'); lg.addColorStop(1, 'rgba(255,150,70,0)');
+    const lg = x.createRadialGradient(PW * .08, PH * .05, 0, PW * .08, PH * .05, PW * .7); lg.addColorStop(0, 'rgba(255,150,70,.2)'); lg.addColorStop(1, 'rgba(255,150,70,0)');
     x.globalCompositeOperation = 'screen'; x.fillStyle = lg; x.fillRect(0, 0, PW, PH);
     x.globalCompositeOperation = 'source-over'; x.fillStyle = 'rgba(255,245,225,.55)';
     for (let k = 0; k < 40; k++) { x.beginPath(); x.arc(Math.random() * PW, Math.random() * PH, Math.random() * 1.8 + .4, 0, 7); x.fill(); }
@@ -492,8 +496,8 @@ function compose() {
 async function drawItems(c) {
   const x = c.getContext('2d'), W = c.width, H = c.height;
   for (const it of S.items) {
-    if (it.t === 'st') { const im = await loadImg(`img/st/${it.k}.webp`); const w = it.s * W, h = w * im.naturalHeight / im.naturalWidth; x.save(); x.shadowColor = 'rgba(0,0,0,.25)'; x.shadowBlur = w * .06; x.shadowOffsetY = w * .03; x.drawImage(im, it.x * W - w / 2, it.y * H - h / 2, w, h); x.restore(); }
-    else { x.save(); x.fillStyle = it.c; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `700 ${it.s * W}px 'Noto Serif Armenian', serif`; x.shadowColor = 'rgba(0,0,0,.45)'; x.shadowBlur = it.s * W * .14; x.shadowOffsetY = it.s * W * .03; x.fillText(it.v, it.x * W, it.y * H); x.restore(); }
+    if (it.t === 'st') { const im = await loadImg(`img/st/${it.k}.webp`); const w = it.s * W, h = w * im.naturalHeight / im.naturalWidth; x.save(); x.translate(it.x * W, it.y * H); x.rotate(it.r || 0); x.shadowColor = 'rgba(0,0,0,.25)'; x.shadowBlur = w * .05; x.shadowOffsetY = w * .025; x.drawImage(im, -w / 2, -h / 2, w, h); x.restore(); }
+    else { x.save(); x.translate(it.x * W, it.y * H); x.rotate(it.r || 0); x.fillStyle = it.c; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `700 ${it.s * W}px 'Noto Serif Armenian', serif`; x.shadowColor = 'rgba(0,0,0,.45)'; x.shadowBlur = it.s * W * .14; x.shadowOffsetY = it.s * W * .03; x.fillText(it.v, 0, 0); x.restore(); }
   }
   return c;
 }
@@ -501,56 +505,92 @@ async function drawItems(c) {
 /* նախադիտում */
 function render() {
   const c = compose(), L = layout(), pv = $('pv'), box = $('pvbox'), cv = $('pvc');
-  const maxH = Math.min(innerHeight * .82, 900), maxW = pv.clientWidth || 360;
+  const mob = MQ.matches, maxH = mob ? innerHeight * .62 : Math.min(innerHeight * .82, 900), maxW = (pv.clientWidth || 360) - (mob ? 32 : 0);
   const sc = Math.min(maxH / L.H, maxW / L.W);
   box.style.width = L.W * sc + 'px'; box.style.height = L.H * sc + 'px';
   cv.width = Math.round(L.W * sc * devicePixelRatio); cv.height = Math.round(L.H * sc * devicePixelRatio);
   cv.getContext('2d').drawImage(c, 0, 0, cv.width, cv.height);
+  BASEH = L.H * sc; shrink();
   drawOverlay();
   document.querySelectorAll('.seg').forEach(s => s.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', S[s.dataset.k] === b.dataset.v)));
   [...$('bgs').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.c === S.bg));
   [...$('tcs').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.c === S.tc));
   $('stk').innerHTML = STK[S.gal].map(k => `<button data-k="${k}" aria-label="Սթիքեր"><img src="img/st/${k}.webp" alt=""></button>`).join('');
 }
+function setNode(n, it, W) {
+  n.style.left = it.x * 100 + '%'; n.style.top = it.y * 100 + '%'; n.style.setProperty('--r', (it.r || 0) + 'rad');
+  if (it.t === 'st') n.style.width = it.s * 100 + '%'; else n.style.fontSize = it.s * W + 'px';
+}
 function drawOverlay() {
   const box = $('pvbox'); box.querySelectorAll('.it').forEach(n => n.remove());
-  const W = box.clientWidth;
+  const W = box.offsetWidth;
   S.items.forEach((it, i) => {
     const n = document.createElement('div'); n.className = 'it' + (it.t === 'tx' ? ' tx' : '') + (S.sel === i ? ' sel' : ''); n.dataset.i = i;
-    n.style.left = it.x * 100 + '%'; n.style.top = it.y * 100 + '%';
-    if (it.t === 'st') { n.style.width = it.s * 100 + '%'; const im = document.createElement('img'); im.src = `img/st/${it.k}.webp`; im.alt = ''; n.appendChild(im); }
-    else { n.textContent = it.v; n.style.fontSize = it.s * W + 'px'; n.style.color = it.c; }
-    box.appendChild(n);
+    if (it.t === 'st') { const im = document.createElement('img'); im.src = `img/st/${it.k}.webp`; im.alt = ''; n.appendChild(im); }
+    else { n.textContent = it.v; n.style.color = it.c; }
+    setNode(n, it, W); box.appendChild(n);
   });
   $('tool').classList.toggle('on', S.sel !== null);
 }
+/* փոքրացող նախադիտում */
+const MQ = matchMedia('(max-width:860px)');
+let BASEH = 0;
+function shrink() {
+  const box = $('pvbox'), pv = $('pv');
+  if (!MQ.matches || !BASEH) { box.style.transform = ''; pv.style.height = ''; return; }
+  const p = Math.max(0, Math.min(1, $('edit').scrollTop / (BASEH * .7)));
+  const smin = Math.min(1, innerHeight * .3 / BASEH), s = 1 - (1 - smin) * p;
+  box.style.transform = `scale(${s})`; pv.style.height = BASEH * s + 28 + 'px';
+}
+$('edit').addEventListener('scroll', () => requestAnimationFrame(shrink), { passive: true });
 document.querySelectorAll('.seg').forEach(s => s.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S[s.dataset.k] = b.dataset.v; render(); }));
 $('bgs').innerHTML = BGS.map(c => `<button data-c="${c}" style="background:${c}" aria-label="Ֆոնի գույն"></button>`).join('');
 $('tcs').innerHTML = TCS.map(c => `<button data-c="${c}" style="background:${c}" aria-label="Տեքստի գույն"></button>`).join('');
 $('bgs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.bg = b.dataset.c; render(); } });
 $('tcs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.tc = b.dataset.c; if (S.sel !== null && S.items[S.sel].t === 'tx') S.items[S.sel].c = S.tc; render(); });
-$('stk').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.items.push({ t: 'st', k: b.dataset.k, x: .3 + Math.random() * .4, y: .2 + Math.random() * .5, s: (b.dataset.k.startsWith('w_') ? 1.5 : 1) * (S.shots === 8 ? .14 : .24) }); S.sel = S.items.length - 1; drawOverlay(); });
-$('addTxt').addEventListener('click', () => { const v = $('txt').value.trim(); if (!v) { $('txt').focus(); return; } S.items.push({ t: 'tx', v, x: .5, y: S.frame === 'wide' ? .5 : .5, s: S.shots === 8 ? .06 : .1, c: S.tc }); S.sel = S.items.length - 1; $('txt').value = ''; drawOverlay(); });
+$('stk').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.items.push({ t: 'st', k: b.dataset.k, x: .3 + Math.random() * .4, y: .2 + Math.random() * .5, s: (b.dataset.k.startsWith('w_') ? 1.5 : 1) * (S.shots === 8 ? .14 : .24), r: (Math.random() - .5) * .4 }); S.sel = S.items.length - 1; drawOverlay(); });
+$('addTxt').addEventListener('click', () => { const v = $('txt').value.trim(); if (!v) { $('txt').focus(); return; } S.items.push({ t: 'tx', v, x: .5, y: S.frame === 'wide' ? .5 : .5, s: S.shots === 8 ? .06 : .1, c: S.tc, r: 0 }); S.sel = S.items.length - 1; $('txt').value = ''; drawOverlay(); });
 $('txt').addEventListener('keydown', e => { if (e.key === 'Enter') $('addTxt').click(); });
 $('plus').addEventListener('click', () => { if (S.sel === null) return; S.items[S.sel].s *= 1.15; drawOverlay(); });
 $('minus').addEventListener('click', () => { if (S.sel === null) return; S.items[S.sel].s /= 1.15; drawOverlay(); });
+$('rot').addEventListener('click', () => { if (S.sel === null) return; S.items[S.sel].r = (S.items[S.sel].r || 0) + Math.PI / 12; drawOverlay(); });
 $('del').addEventListener('click', () => { if (S.sel === null) return; S.items.splice(S.sel, 1); S.sel = null; drawOverlay(); });
-/* քաշել */
-let drag = null;
-$('pvbox').addEventListener('pointerdown', e => {
-  const n = e.target.closest('.it'); const box = $('pvbox');
-  if (!n) { S.sel = null; drawOverlay(); return; }
-  const i = +n.dataset.i; S.sel = i; drawOverlay();
-  const r = box.getBoundingClientRect(); drag = { i, r, ox: e.clientX - S.items[i].x * r.width, oy: e.clientY - S.items[i].y * r.height };
-  box.setPointerCapture(e.pointerId); e.preventDefault();
+/* քաշել, մեծացնել, պտտել */
+const P = new Map(); let GS = null;
+const pbox = $('pvbox');
+const nodeOf = i => pbox.querySelector(`.it[data-i="${i}"]`);
+function twoInfo() { const [a, b] = [...P.values()]; return { d: Math.hypot(b.x - a.x, b.y - a.y), a: Math.atan2(b.y - a.y, b.x - a.x), mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 }; }
+function startGesture() {
+  if (S.sel === null || P.size === 0) { GS = null; return; }
+  const it = S.items[S.sel], r = pbox.getBoundingClientRect();
+  if (P.size >= 2) { const k = twoInfo(); GS = { mode: 2, r, d0: k.d, a0: k.a, mx0: k.mx, my0: k.my, s0: it.s, r0: it.r || 0, x0: it.x, y0: it.y }; }
+  else { const p = [...P.values()][0]; GS = { mode: 1, r, px: p.x, py: p.y, x0: it.x, y0: it.y }; }
+}
+pbox.addEventListener('pointerdown', e => {
+  P.set(e.pointerId, { x: e.clientX, y: e.clientY }); try { pbox.setPointerCapture(e.pointerId); } catch (er) { } e.preventDefault();
+  if (P.size === 1) {
+    const n = e.target.closest('.it');
+    S.sel = n ? +n.dataset.i : null; drawOverlay();
+  }
+  startGesture();
 });
-$('pvbox').addEventListener('pointermove', e => {
-  if (!drag) return; const it = S.items[drag.i];
-  it.x = Math.max(0, Math.min(1, (e.clientX - drag.ox) / drag.r.width)); it.y = Math.max(0, Math.min(1, (e.clientY - drag.oy) / drag.r.height));
-  const n = $('pvbox').querySelector(`.it[data-i="${drag.i}"]`); if (n) { n.style.left = it.x * 100 + '%'; n.style.top = it.y * 100 + '%'; }
+pbox.addEventListener('pointermove', e => {
+  if (!P.has(e.pointerId)) return; P.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (!GS || S.sel === null) return;
+  const it = S.items[S.sel];
+  if (GS.mode === 2 && P.size >= 2) {
+    const k = twoInfo();
+    it.s = Math.max(.02, Math.min(1.2, GS.s0 * k.d / GS.d0)); it.r = GS.r0 + (k.a - GS.a0);
+    it.x = Math.max(0, Math.min(1, GS.x0 + (k.mx - GS.mx0) / GS.r.width)); it.y = Math.max(0, Math.min(1, GS.y0 + (k.my - GS.my0) / GS.r.height));
+  } else if (GS.mode === 1) {
+    const p = P.get(e.pointerId);
+    it.x = Math.max(0, Math.min(1, GS.x0 + (p.x - GS.px) / GS.r.width)); it.y = Math.max(0, Math.min(1, GS.y0 + (p.y - GS.py) / GS.r.height));
+  }
+  const n = nodeOf(S.sel); if (n) setNode(n, it, pbox.offsetWidth);
 });
-$('pvbox').addEventListener('pointerup', () => { drag = null; });
-$('pvbox').addEventListener('wheel', e => { if (S.sel === null) return; e.preventDefault(); S.items[S.sel].s *= e.deltaY < 0 ? 1.06 : 1 / 1.06; drawOverlay(); }, { passive: false });
+const pend = e => { P.delete(e.pointerId); startGesture(); };
+pbox.addEventListener('pointerup', pend); pbox.addEventListener('pointercancel', pend);
+pbox.addEventListener('wheel', e => { if (S.sel === null) return; e.preventDefault(); const it = S.items[S.sel]; if (e.shiftKey) it.r = (it.r || 0) + (e.deltaY < 0 ? -.08 : .08); else it.s *= e.deltaY < 0 ? 1.06 : 1 / 1.06; const n = nodeOf(S.sel); if (n) setNode(n, it, pbox.offsetWidth); }, { passive: false });
 addEventListener('resize', () => { if (cur === 'edit') render(); });
 
 /* ներբեռնում */
